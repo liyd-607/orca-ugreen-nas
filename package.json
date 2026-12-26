@@ -1,0 +1,20 @@
+{
+  "name": "orca-ugreen-nas",
+  "version": "1.0.0",
+  "description": "绿联 NAS（UGOS Pro）的 MCP Server：文件管理、Docker 运维、硬盘健康巡检",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "orca-ugreen-nas": "./server.mjs"
+  },
+  "files": [
+    "server.mjs",
+    "orca-plugin.json",
+    "README.md",
+    "LICENSE",
+    "icon.png"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}
