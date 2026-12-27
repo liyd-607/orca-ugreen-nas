@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "ugreen-nas",
   "name": "绿联 NAS",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "把绿联 NAS（UGOS Pro）接进 Orca：文件管理、Docker 运维、硬盘健康巡检，共 22 个 MCP 工具。",
   "author": {
     "name": "李炎东",
@@ -20,10 +20,10 @@
     "mcpServers": [
       {
         "name": "ugreen-nas",
-        "command": "npx",
+        "command": "/bin/sh",
         "args": [
-          "-y",
-          "github:liyd-607/orca-ugreen-nas#v1.0.2"
+          "-c",
+          "L=\"$HOME/.local/bin/ugreen-nas-mcp\"; [ -x \"$L\" ] || L=\"/Users/liyandong/.local/bin/ugreen-nas-mcp\"; if [ -x \"$L\" ]; then exec \"$L\"; fi; exec npx -y github:liyd-607/orca-ugreen-nas#v1.0.3"
         ]
       }
     ]

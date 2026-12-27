@@ -1,6 +1,6 @@
 {
   "name": "orca-ugreen-nas",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "绿联 NAS（UGOS Pro）的 MCP Server：经官方 unc 开放通道提供文件管理、Docker 运维、存储与系统巡检，共 22 个工具",
   "license": "MIT",
   "type": "module",

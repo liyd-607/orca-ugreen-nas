@@ -53,6 +53,28 @@ https://github.com/liyd-607/orca-ugreen-nas.git
 orca plugin install liyd-607/orca-ugreen-nas
 ```
 
+### 启动方式（本机启动器优先，npx 兜底）
+
+插件的 MCP 启动命令优先使用本机启动器 `~/.local/bin/ugreen-nas-mcp`：它直接执行 Orca 已安装插件里的
+`server.mjs`（离线、秒开，不会每次去 GitHub 拉取）；找不到启动器时自动回退到 `npx -y github:liyd-607/orca-ugreen-nas#v1.0.3`。
+
+```bash
+mkdir -p ~/.local/bin
+cat > ~/.local/bin/ugreen-nas-mcp <<'EOF'
+#!/bin/sh
+NODE="/usr/local/bin/node"; [ -x "$NODE" ] || NODE="$(command -v node)"
+PLUGIN="$HOME/Library/Application Support/orca/plugins/liyd-607.ugreen-nas"
+H="$(cat "$PLUGIN/current" 2>/dev/null)"
+if [ -n "$H" ] && [ -f "$PLUGIN/$H/server.mjs" ]; then
+  exec "$NODE" "$PLUGIN/$H/server.mjs" "$@"
+fi
+exec npx -y github:liyd-607/orca-ugreen-nas#v1.0.3
+EOF
+chmod +x ~/.local/bin/ugreen-nas-mcp
+```
+
+装好后在 Orca 的 MCP 详情页点「检查连接」，显示「绿联 NAS 连接已验证」即成功。
+
 ## 能力（22 个工具）
 
 | 分组 | 工具 |
